@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Toronto Trip — Justin</title>
+<meta name="color-scheme" content="dark light"/>
+<style>
+  :root{
+    --bg: #0b0f16;
+    --bg-2:#0e141f;
+    --fg:#e8eef9;
+    --muted:#9bb0c9;
+    --accent: #6bc2ff;
+    --accent-2:#b892ff;
+    --card:#101722cc;
+    --glass: rgba(16, 23, 34, .65);
+    --border:#1d2a3a;
+    --ok:#8df0a9;
+    --warn:#ffd27a;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+    color:var(--fg);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #1b2740 0%, transparent 60%),
+      radial-gradient(800px 400px at -10% 40%, #1d2231 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+
+  /* Sticky topbar */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(8px);
+    background: linear-gradient(180deg, rgba(10,14,20,.85), rgba(10,14,20,.55));
+    border-bottom:1px solid var(--border);
+  }
+  .bar-in{
+    max-width:1100px; margin:auto; padding:10px 16px; display:flex; align-items:center; gap:14px;
+  }
+  .brand{
+    font-weight:800; letter-spacing:.2px; font-size:18px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .pills{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap}
+  .pill{border:1px solid var(--border); padding:6px 10px; border-radius:999px; color:var(--muted); background:#0c1220;}
+  .pill strong{color:var(--fg)}
+
+  /* Hero */
+  .hero{
+    position:relative; overflow:hidden;
+    min-height:56vh; display:grid; place-items:center; text-align:center;
+    background:
+      linear-gradient(180deg, rgba(7,10,16,.2), rgba(7,10,16,.8)),
+      url('https://images.unsplash.com/photo-1518544801976-3e723fd6e6d3?q=80&w=1600&auto=format&fit=crop') center/cover fixed no-repeat;
+    border-bottom:1px solid var(--border);
+  }
+  .hero .wrap{padding:72px 20px 56px; max-width:1100px; width:100%}
+  h1{
+    margin:0 0 10px; font-size: clamp(36px, 6vw, 64px); line-height:1.02;
+    letter-spacing:.2px; font-weight:900;
+  }
+  .subtitle{color:var(--muted); font-size:clamp(16px,2.2vw,18px)}
+  .cta-row{margin-top:20px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap}
+  .btn{
+    appearance:none; border:1px solid var(--border); background:linear-gradient(180deg,#121a28,#0f1724);
+    color:var(--fg); padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:600;
+    box-shadow: var(--shadow); transform: translateZ(0);
+  }
+  .btn:hover{border-color:#284061; transform:translateY(-1px)}
+  .btn.ghost{background:transparent}
+
+  /* Sections */
+  main{max-width:1100px; margin:-40px auto 80px; padding:0 16px}
+  .grid{
+    display:grid; grid-template-columns:1fr; gap:16px;
+  }
+  @media (min-width:880px){ .grid{ grid-template-columns: repeat(12, 1fr);} }
+  .card{
+    grid-column: 1 / -1;
+    background: var(--glass);
+    border:1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+    opacity:0; transform: translateY(12px) scale(.98);
+    transition: .6s ease;
+  }
+  .card.visible{opacity:1; transform: translateY(0) scale(1)}
+  .card .hd{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 18px; border-bottom:1px solid var(--border)}
+  .card .hd h2{margin:0; font-size:20px; letter-spacing:.2px}
+  .card .bd{padding:18px}
+  .tag{font-size:12px; color:#0c1624; background:linear-gradient(90deg,#9ae6ff,#cdb5ff); padding:6px 10px; border-radius:999px; font-weight:700}
+  .muted{color:var(--muted)}
+  .rows{display:grid; gap:12px}
+  .flight{
+    display:grid; gap:6px; padding:14px; border:1px solid var(--border); border-radius:12px;
+    background: linear-gradient(180deg, rgba(22,31,46,.8), rgba(14,20,31,.6));
+  }
+  .flight strong{font-weight:800}
+  .links{display:flex; gap:10px; flex-wrap:wrap}
+  .a{color:var(--accent); text-decoration:none; font-weight:600}
+  .a:hover{text-decoration:underline}
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; font-size:13px;
+    color:#0c1624; background:linear-gradient(90deg,#a8e5ff,#ffe6a3); padding:6px 10px; border-radius:999px; font-weight:800
+  }
+  .two-col{display:grid; gap:16px}
+  @media (min-width:880px){ .two-col{grid-template-columns: 7fr 5fr} }
+
+  .k{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.16em}
+  .v{font-weight:700}
+
+  .footnote{color:var(--muted); font-size:13px; padding:10px 0 0}
+  .ok{color:var(--ok)} .warn{color:var(--warn)}
+
+  /* Print */
+  @media print{
+    .topbar, .hero .wrap .cta-row{display:none}
+    body{background:#fff; color:#111}
+    .card{box-shadow:none; background:#fff; border-color:#ddd}
+    .a{color:#06c}
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky top bar -->
+<div class="topbar">
+  <div class="bar-in">
+    <div class="brand">Toronto Trip — <span id="who">Justin</span></div>
+    <div class="pills">
+      <span class="pill">Sydney <strong id="sydNow">—</strong></span>
+      <span class="pill">Toronto <strong id="torNow">—</strong></span>
+      <span class="pill">Δ <strong id="tzDiff">—</strong></span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero" role="banner">
+  <div class="wrap">
+    <h1 id="title">Toronto, Canada</h1>
+    <div class="subtitle" id="subtitle">From 20 Aug 2025 • Justin</div>
+    <div class="cta-row">
+      <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      <button class="btn ghost" id="copyBtn">Copy share text</button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+  <div class="grid">
+
+    <!-- Flights -->
+    <section class="card" id="flightsCard">
+      <div class="hd">
+        <h2>Flights</h2>
+        <span class="badge" id="dateBadge">From 20 Aug 2025</span>
+      </div>
+      <div class="bd">
+        <div class="rows" id="flightsRows"></div>
+        <div class="footnote">
+          Tip: each leg has links to <strong>Flightradar24</strong> & <strong>FlightAware</strong> so Dad can live-track them.
+        </div>
+      </div>
+    </section>
+
+    <!-- Stay -->
+    <section class="card">
+      <div class="hd">
+        <h2>Stay</h2>
+        <span class="tag">Hotel</span>
+      </div>
+      <div class="bd two-col">
+        <div>
+          <div class="k">Hotel</div>
+          <div class="v" id="hotelName">The St. Regis Toronto</div>
+          <div style="height:10px"></div>
+          <div class="k">Dates</div>
+          <div id="hotelDates">Check‑in: Wed 20 Aug • Check‑out: TBD</div>
+          <div style="height:10px"></div>
+          <div class="k">Address</div>
+          <div id="hotelAddr">325 Bay St., Toronto, ON M5H 4G3, Canada</div>
+          <div style="height:14px"></div>
+          <a class="a" id="mapLink" target="_blank" rel="noreferrer noopener">Open in Google Maps</a>
+        </div>
+        <div>
+          <iframe id="gmap" title="Hotel map" width="100%" height="240" style="border:0;border-radius:12px" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plan -->
+    <section class="card">
+      <div class="hd">
+        <h2>Light Plan</h2>
+        <span class="tag">Weekdays = work · Weekends = free</span>
+      </div>
+      <div class="bd">
+        <div class="rows" id="planRows"></div>
+        <div class="footnote" id="arrivalNote"></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Embedded trip data -->
+<script id="trip-data" type="application/json">
+{
+  "traveller": "Justin",
+  "datesBadge": "From 20 Aug 2025",
+  "start": "2025-08-20T09:20:00+10:00",
+  "end": null,
+
+  "flights": {
+    "outbound": {
+      "date": "Wed 20 Aug",
+      "flightNo": "AC 34 / AC 115",
+      "depart": "09:20 SYD",
+      "arrive": "YYZ 16:28",
+      "note": "Sydney → Vancouver (AC 34), connect to Toronto (AC 115).",
+      "fromCode": "SYD",
+      "toCode": "YYZ"
+    },
+    "return": {
+      "date": "Thu 28 Aug",
+      "flightNo": "AC 112 / AC 033",
+      "depart": "18:45 YYZ",
+      "arrive": "SYD 07:20 (Sat, +2 days)",
+      "note": "Toronto → Vancouver (AC 112), connect to Sydney (AC 033). You arrive in Sydney on Saturday morning.",
+      "fromCode": "YYZ",
+      "toCode": "SYD",
+      "arriveDayNote": "You land back in Sydney on Saturday (30 Aug local)."
+    }
+  },
+
+  "hotel": {
+    "name": "The St. Regis Toronto",
+    "checkIn": "Wed 20 Aug",
+    "checkOut": "TBD",
+    "address": "325 Bay St., Toronto, ON M5H 4G3, Canada",
+    "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2886.353851508696!2d-79.37904952217836!3d43.648191653372095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b34d177a5edc7%3A0x6b5b9b9b9c4ff4c2!2sThe%20St.%20Regis%20Toronto!5e0!3m2!1sen!2sca!4v1733861234567"
+  },
+
+  "plan": [
+    { "date": "20 Aug (Wed)", "activity": "Arrive Toronto ~16:28, check in at The St. Regis, easy walk + early night."},
+    { "date": "21 Aug (Thu)", "activity": "Work day."},
+    { "date": "22 Aug (Fri)", "activity": "Work day."},
+    { "date": "23 Aug (Sat)", "activity": "Free time — explore Distillery District, Kensington Market."},
+    { "date": "24 Aug (Sun)", "activity": "Free time — ferry to Toronto Islands if weather is good."},
+    { "date": "25 Aug (Mon)", "activity": "Work day."},
+    { "date": "26 Aug (Tue)", "activity": "Work day."},
+    { "date": "27 Aug (Wed)", "activity": "Work day; pack for return."},
+    { "date": "28 Aug (Thu)", "activity": "Return flight 18:45 (AC 112 → AC 033). Arrive Sydney Saturday morning."}
+  ]
+}
+</script>
+
+<script>
+  // --- Parse data ---
+  const DATA = JSON.parse(document.getElementById('trip-data').textContent);
+
+  // --- Header text ---
+  document.getElementById('who').textContent = DATA.traveller || 'Me';
+  document.getElementById('title').textContent = 'Toronto, Canada';
+  document.getElementById('subtitle').textContent = `${DATA.datesBadge} • ${DATA.traveller}`;
+  document.getElementById('dateBadge').textContent = DATA.datesBadge;
+
+  // --- Live clocks + delta ---
+  function tickClocks(){
+    const now = new Date();
+    const sydStr = now.toLocaleTimeString('en-AU', { timeZone:'Australia/Sydney', hour:'2-digit', minute:'2-digit' });
+    const torStr = now.toLocaleTimeString('en-CA', { timeZone:'America/Toronto', hour:'2-digit', minute:'2-digit' });
+    document.getElementById('sydNow').textContent = sydStr;
+    document.getElementById('torNow').textContent = torStr;
+
+    const syd = new Date(now.toLocaleString('en-US', { timeZone:'Australia/Sydney'}));
+    const tor = new Date(now.toLocaleString('en-US', { timeZone:'America/Toronto'}));
+    const diff = Math.round((syd - tor)/36e5);
+    document.getElementById('tzDiff').textContent = `${diff>0?'+':''}${diff}h`;
+  }
+  tickClocks(); setInterval(tickClocks, 30000);
+
+  // --- IntersectionObserver for reveals ---
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  }), {threshold:.15});
+  document.querySelectorAll('.card').forEach(c => io.observe(c));
+
+  // --- Copy share text ---
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const o = DATA.flights.outbound, r = DATA.flights.return;
+    const text = `Toronto trip — ${DATA.traveller}
+${DATA.datesBadge}
+
+Outbound: ${o.date} • ${o.flightNo} • Dep ${o.depart} → Arr ${o.arrive}
+Return:   ${r.date} • ${r.flightNo} • Dep ${r.depart} → Arr ${r.arrive}
+
+Hotel: ${DATA.hotel.name}
+${DATA.hotel.address}
+`;
+    try { await navigator.clipboard.writeText(text); alert('Copied itinerary to clipboard'); }
+    catch { alert('Copy failed — select the text on screen and copy.'); }
+  });
+
+  // --- Helpers for tracker links ---
+  function fr24Link(flightNo){
+    return `https://www.flightradar24.com/data/flights/${String(flightNo).replace(/\s+/g,'').toLowerCase()}`;
+  }
+  function flightAwareLink(flightNo){
+    const n = String(flightNo).replace(/\s+/g,'').toUpperCase();
+    const icao = n.startsWith('AC') ? n.replace(/^AC/, 'ACA') : n;
+    return `https://flightaware.com/live/flight/${icao}`;
+  }
+
+  // --- Render Flights ---
+  const flightsRows = document.getElementById('flightsRows');
+  Object.entries(DATA.flights).forEach(([key, f]) => {
+    if (!f) return;
+    const legs = String(f.flightNo).split('/').map(s=>s.trim()).filter(Boolean);
+
+    const el = document.createElement('div');
+    el.className = 'flight';
+    el.innerHTML = `
+      <div class="k">${key.toUpperCase()}</div>
+      <div><strong>${f.date}</strong> — ${f.flightNo}</div>
+      <div>${f.depart}  &nbsp;→&nbsp;  ${f.arrive}</div>
+      <div class="muted">${f.note||''}</div>
+      <div class="links" id="links_${key}"></div>
+    `;
+    flightsRows.appendChild(el);
+
+    const linksHost = el.querySelector(`#links_${key}`);
+    legs.forEach((leg, idx) => {
+      const a1 = document.createElement('a'); a1.className='a'; a1.textContent = `${leg} · FR24`; a1.target='_blank'; a1.rel='noreferrer noopener'; a1.href = fr24Link(leg);
+      const a2 = document.createElement('a'); a2.className='a'; a2.textContent = `${leg} · FlightAware`; a2.target='_blank'; a2.rel='noreferrer noopener'; a2.href = flightAwareLink(leg);
+      linksHost.appendChild(a1);
+      const dot = document.createTextNode('·'); linksHost.appendChild(dot);
+      linksHost.appendChild(a2);
+      if (idx < legs.length-1) linksHost.appendChild(document.createTextNode('  ·  '));
+    });
+  });
+
+  // --- Render Stay ---
+  document.getElementById('hotelName').textContent = DATA.hotel.name;
+  document.getElementById('hotelDates').textContent = `Check‑in: ${DATA.hotel.checkIn} • Check‑out: ${DATA.hotel.checkOut}`;
+  document.getElementById('hotelAddr').textContent = DATA.hotel.address;
+  document.getElementById('mapLink').href = DATA.hotel.mapUrl.replace('/embed','');
+  document.getElementById('gmap').src = DATA.hotel.mapUrl;
+
+  // --- Render Plan + arrival note ---
+  const planRows = document.getElementById('planRows');
+  (DATA.plan||[]).forEach(i => {
+    const row = document.createElement('div');
+    row.className = 'flight';
+    row.innerHTML = `<div><strong>${i.date}</strong> — ${i.activity}</div>`;
+    planRows.appendChild(row);
+  });
+
+  const arriveNote = (DATA.flights.return && DATA.flights.return.arriveDayNote) ? DATA.flights.return.arriveDayNote : '';
+  if (arriveNote) {
+    document.getElementById('arrivalNote').innerHTML = `Heads up: <span class="ok">you land back in Sydney on Saturday morning.</span> <span class="muted">(${arriveNote})</span>`;
+  }
+</script>
+
+</body>
+</html>
